@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exam timetable demo: a university's End Term exams, scheduled automatically</title><meta name="description" content="An automatically generated, clash-free exam timetable built from a university's published end-term schedule.">
+<style>
+:root{--fg:#18181b;--muted:#52525b;--line:#e4e4e7;--soft:#f4f4f5;--accent:#4338ca;--good:#047857;--bg:#fff}
+@media (prefers-color-scheme:dark){:root{--fg:#f4f4f5;--muted:#a1a1aa;--line:#3f3f46;--soft:#27272a;--accent:#a5b4fc;--good:#34d399;--bg:#18181b}}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--fg)}
+body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:1040px;margin:0 auto;padding:24px 20px 48px}
+a{color:var(--accent)}h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:8px 0}h2{font-size:22px;margin:40px 0 12px}h3{font-size:17px;margin:20px 0 6px}
+.lede{color:var(--muted);font-size:18px;margin:0 0 20px}.kicker{color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px 16px}.tile b{display:block;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}.tile span{color:var(--muted);font-size:14px}
+.good{color:var(--good)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.wrap{overflow-x:auto}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px}.card p{margin:6px 0 0;color:var(--muted)}
+figure{margin:16px 0}figure img{max-width:100%;border:1px solid var(--line);border-radius:10px}figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+.note{color:var(--muted);font-size:14px}.btn{display:inline-block;padding:10px 16px;border-radius:8px;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600}
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:12px 0}.filters label{display:flex;flex-direction:column;font-size:14px;color:var(--muted);gap:4px}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-width:220px}
+.tag{font-size:12px;padding:2px 6px;border-radius:6px;background:var(--soft);white-space:nowrap}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:640px){th,td{padding:6px}body{font-size:15px}}
+</style></head><body>
+<nav aria-label="Pages"><a href="./">Overview</a><a href="timetable.html">Full timetable (289 papers)</a><a href="DYPIU-End-Term-Dec-2026-scheduled.xlsx">Download (.xlsx)</a></nav>
+<main><p class="kicker">Exam timetabling demo · 06/12/2026 – 26/12/2026</p>
+<h1>289 written papers, scheduled clash-free in about 2 minutes</h1>
+<p class="lede">We took the End Term Examination timetable DYPIU published for December 2026, gave the same papers, programmes and exam days to our timetabling engine, and compared the two.</p>
+<div class="tiles">
+<div class="tile"><b class="good">0</b><span>students with two papers at the same time (checked independently)</span></div>
+<div class="tile"><b>0</b><span>student-papers with two exams on one day, weekday programmes (published: 127)</span></div>
+<div class="tile"><b>723</b><span>exams on consecutive days (published: 23,093; 97% fewer)</span></div>
+<div class="tile"><b class="good">38 of 38</b><span>weekend-programme papers kept on their fixed Sunday session</span></div>
+</div>
+<p><a class="btn" href="timetable.html">See the full timetable</a> &nbsp; <a href="DYPIU-End-Term-Dec-2026-scheduled.xlsx">Download the workbook (.xlsx)</a></p>
+
+<h2>Published timetable vs our engine</h2>
+<p class="note">Same 13 exam days, three sessions a day (09:00–11:00, 12:00–14:00, 15:00–17:00). Counts are student-papers: one student with two exams on a day counts once per extra exam.</p>
+<div class="wrap"><table><thead><tr><th>Measure</th><th class="n">Published</th><th class="n">Our engine</th></tr></thead><tbody>
+<tr><td>Two papers of one batch in the same session</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td>Two exams on one day (weekday programmes)</td><td class="n">127</td><td class="n">0</td></tr>
+<tr><td>Two exams on one day (weekend programmes, kept on their published Sundays)</td><td class="n">562</td><td class="n">562</td></tr>
+<tr><td>Exams on consecutive days</td><td class="n">23,093</td><td class="n">723</td></tr>
+<tr><td>Sessions used</td><td class="n">33</td><td class="n">34</td></tr>
+</tbody></table></div>
+
+<h2>What an exam controller can do</h2>
+<div class="cards">
+<div class="card"><b>Fix a paper's date</b><p>Pin a paper to one session, or keep it out of chosen sessions. The timetable is built around them, and the page re-checks every one.</p></div>
+<div class="card"><b>Sundays for weekend programmes</b><p>Switch Sundays on per exam plan; holidays from the academic calendar are still skipped.</p></div>
+<div class="card"><b>Impossible requests explained</b><p>Before solving, in plain words: e.g. two papers sharing 1,408 students fixed to one session — “Move one of them.”</p></div>
+<div class="card"><b>Rooms and invigilators</b><p>Halls filled (labs left out), invigilators named fairly, nobody on leave, not for their own subject where possible.</p></div>
+<div class="card"><b>Reproduces a published timetable</b><p>With every paper fixed to its published date, all 289 papers land exactly where the university put them.</p></div>
+<div class="card"><b>Excel in, Excel out</b><p>Import from one workbook; download the schedule, invigilation duties and each division's exams.</p></div>
+</div>
+
+
+
+<h2>Found while reading the published file</h2>
+<ul><li>Papers on Sundays (weekend programmes): <b>38</b> — Tick &quot;Exams on Sundays too&quot; on the exam plan</li><li>Same paper listed twice in one table: <b>2</b> — One exam per subject, students added up</li><li>Elective / track papers in the same session: <b>16</b> — Different students: may share a session</li><li>Rows with no written exam (projects, juries, Coursera, practicals): <b>68</b> — Left out of the exam plan</li><li>Dates stored as Excel numbers instead of text: <b>17</b> — Read correctly; day / month checked</li>
+<li>In the January backlog timetable, 66 dates are stored with day and month swapped by Excel (6 Jan read as 1 June); read correctly.</li></ul>
+
+<h2>How it was run</h2>
+<ul>
+<li><b>Hard rules:</b> every paper exactly once; no student with two papers at the same time; seats per session; fixed dates and excluded sessions.</li>
+<li><b>Goals:</b> fewest students with two exams on one day, then on consecutive days.</li>
+<li><b>Setup:</b> the published exam days only; weekend programmes fixed to their published Sunday sessions; other programmes not on Sundays.</li>
+<li><b>Assumptions:</b> the published file has no student lists or hall sizes. Papers in one programme / batch / semester table are taken to be sat by the same students, except papers the university itself runs side by side in one session (electives). Each session may seat as many students as the busiest published session.</li>
+<li><b>Checks:</b> the clash check and the dates check are re-run independently on the result: 0 problems.</li>
+</ul></main>
+<footer><p><b>Independent demonstration.</b> Built by RIG Consultancy from the End Term Examination timetable that D. Y. Patil International University (DYPIU) published on its website (Examination Cell, Exam Schedule, December 2026). This is not an official DYPIU document, is not affiliated with or endorsed by DYPIU, and must not be used as an exam timetable. Contains no student or staff names.</p></footer>
+</body></html>
