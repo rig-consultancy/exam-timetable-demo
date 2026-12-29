@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam day pack walkthrough</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101318);--ink:light-dark(#111418,#eef0f3);--soft:light-dark(#5a606b,#a7adb8);--line:light-dark(#dfe2e7,#2b3039);--band:light-dark(#0b3a82,#0b2a5c);--a:light-dark(#d8e8fb,#1d3a63);--b:light-dark(#fde5c3,#5a3d12);--acc:#e8590c;--card:light-dark(#f4f6f9,#181c23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:20px}
+p{margin:.6em 0;max-width:68ch}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+nav a{flex:none;padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--card)}
+.hero{background:var(--band);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{color:#dbe6f7}
+.note{font-size:14px;color:#b9c8e3}
+.room{background:#fff;color:#111;border-radius:12px;padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.room .front{text-align:center;font-size:13px;background:#eef0f3;border-radius:6px;padding:6px;margin-bottom:8px}
+.seats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.seat{border:1px solid #c9ced6;border-radius:5px;padding:4px 5px;font-size:13px;line-height:1.2;min-height:44px;background:#fff}
+.seat b{display:block;font-weight:700;font-size:16px;line-height:1.1}.seat small{display:block;font-size:11px;color:#444}.seat i{display:block;font-size:11px}
+.seat i{font-style:normal;color:#666}
+.seat.CS203{background:#d8e8fb}.seat.ME202{background:#fde5c3}
+.cap{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-top:8px;color:#333}
+.cap span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid #aab}
+.cap .x::before{background:#d8e8fb}.cap .y::before{background:#fde5c3}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:2px solid var(--ink)}
+.figs div{padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+.figs b{display:block;font:700 clamp(28px,3.6vw,40px)/1.05 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.figs b.ok{color:#178a4a}
+.figs span{font-size:14px;color:var(--soft)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr) auto minmax(0,1fr);gap:14px;align-items:stretch;margin-top:24px}
+.flow>div{background:var(--card);border-radius:12px;padding:16px}
+.flow .arrow{background:none;padding:0;align-self:center;font-size:28px;color:var(--acc)}
+.flow ul{margin:.4em 0 0;padding-left:1.1em}
+.flow li{margin:.15em 0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 10px}
+.tabs button{font:500 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--card);font-weight:600}
+.why{font-size:15px;color:var(--soft)}
+.steps{list-style:none;padding:0;margin:24px 0 0;counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,3vw,40px);padding:28px 0;border-top:1px solid var(--line)}
+.steps>li>div:first-child h3::before{content:"Step " counter(s);display:block;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--acc);margin-bottom:6px}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;padding:0;display:block;width:100%}
+.shot img{width:100%}
+.io{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.io span{font-size:13px;padding:3px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.io .in{border-color:#7aa3e6}.io .out{border-color:var(--acc)}
+.outs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;margin-top:24px}
+.outs figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.outs .shot{aspect-ratio:4/3}.outs .shot img{height:100%;object-fit:cover;object-position:top}
+.outs figcaption b{display:block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:19px}
+.outs figcaption span{font-size:15px;color:var(--soft)}
+.outs .file{font-size:13px;color:var(--soft)}
+.xl{display:grid;gap:22px;margin-top:28px}
+.checks{background:var(--card)}
+.checks li{margin:.5em 0}
+.ok{color:#178a4a}
+dialog{border:0;padding:0;max-width:96vw;max-height:94vh;border-radius:10px;background:#fff}
+dialog img{max-height:90vh;width:auto;max-width:94vw}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog button{position:absolute;top:8px;right:8px;min-height:44px;min-width:44px;border-radius:8px;border:0;background:#111;color:#fff;font-size:18px;cursor:pointer}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:860px){.hero .wrap,.steps>li{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.flow .arrow{transform:rotate(90deg);justify-self:center}}
+@media(max-width:600px){table{font-size:13px}.seat{font-size:11px;padding:3px;min-height:40px}.seat b{font-size:13px}.seat small,.seat i{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+<a href="../">← Exam timetable demo</a><a href="#top">Overview</a><a href="#inputs">What goes in</a><a href="#steps">Step by step</a><a href="#outputs">What comes out</a><a href="#excel">Excel files</a><a href="#checks">Checks</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+<div>
+<h1>One Excel file in, a printed exam day pack out</h1>
+<p>A coordinator fills one template with rooms, faculty, divisions, subjects and students. The app schedules the exams, places every student on a numbered seat and prints everything the exam cell needs on the day.</p>
+<p>Every screen and file below comes from a real run of the app on a fictional college: 104 named students, 8 papers, 5 rooms, 12 invigilators, Mon 14 to Fri 18 Dec 2026.</p>
+<p class="note">Demo Institute of Technology is invented. All names and roll numbers are sample data.</p>
+</div>
+<figure class="room" aria-label="Seating chart of room EH-101, Friday 18 December, 14:30 to 17:30">
+<div class="front">Front: board and invigilator's desk · Room EH-101 · Fri 18 Dec, 14:30–17:30</div>
+<div class="seats" id="hero"></div>
+<div class="cap"><span class="x">CS203 Discrete Mathematics</span><span class="y">ME202 Fluid Mechanics</span><span>Blank = empty seat</span></div>
+</figure>
+</div></header>
+
+<section class="band"><div class="wrap">
+<div class="figs">
+<div><b>192</b><span>rows imported from one workbook</span></div>
+<div><b>8 in 7</b><span>exams scheduled in sessions</span></div>
+<div><b>459</b><span>seats: 441 by name, 18 kept for unlisted students</span></div>
+<div><b class="ok">0</b><span>students with two exams in one session</span></div>
+<div><b>25</b><span>invigilation duties shared by 12 faculty</span></div>
+<div><b>112</b><span>printable pages, plus 9 Excel files, in one zip</span></div>
+</div>
+<div class="flow" aria-label="The process in one line">
+<div><h3>Inputs</h3><ul><li>Rooms with exam rows × seats per row</li><li>Faculty who can invigilate</li><li>Divisions and their head count</li><li>Subjects and who studies them</li><li>Students (roll no., name, division)</li><li>Elective choices</li><li>Exam dates, daily sessions, students per invigilator</li></ul></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div><h3>What the app works out</h3><ul><li>Which session each paper is in, so nobody has two at once and as few as possible have two on one day</li><li>Which rooms each session uses and how many students go in each</li><li>Each student's seat, alternating papers so neighbours sit different papers</li><li>Invigilators per room: 1 per 30 students, nobody twice at once, not their own subject where possible, duties shared evenly</li><li>Independent re-checks of all of it</li></ul></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div><h3>Outputs</h3><ul><li>Seat stickers</li><li>Seating chart per room</li><li>Door notice per room</li><li>Attendance sheets (PDF + Excel)</li><li>Duty chart and each teacher's duties</li><li>Exam timetable per division and per student</li><li>Full seating plan workbook</li></ul></div>
+</div>
+</div></section>
+
+<section class="band checks" id="inputs"><div class="wrap">
+<h2>What goes in</h2>
+<p>One workbook, the <b>exam data template</b>, with a tab per data type. Only codes, names and the columns marked required must be filled; the rest is optional. These are the tabs used in this run, with their first rows.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<p class="why" id="why"></p>
+<div class="scroll" role="tabpanel" id="panel"></div>
+<p class="why">Typed in the app when creating the exam plan: name, first and last day, daily sessions (here 10:00–13:00 and 14:30–17:30), students per invigilator (30). Sundays and calendar holidays are skipped unless the plan says otherwise.</p>
+</div></section>
+
+<section class="band" id="steps"><div class="wrap">
+<h2>Step by step</h2>
+<p>Exactly what the coordinator does, with the screen they see at each step.</p>
+<ol class="steps">
+<li><div><h3>Download the exam data template</h3><p>On the exam plan page or the Import page, click <b>exam data template (.xlsx)</b>. It has a "How to fill" tab explaining every column, and one tab per data type with examples.</p><div class="io"><span class="out">exam-data-template.xlsx</span></div></div><button class="shot" data-src="img/s1-exams.png"><img src="img/s1-exams.png" alt="The Exams page before any exam plan exists" loading="lazy"></button></li>
+<li><div><h3>Fill it in and upload it</h3><p>Fill the tabs (see <a href="#inputs">What goes in</a>), then on <b>Import</b> choose "Whole Excel workbook" and upload. Everything is checked first: if any row is wrong nothing is saved and each problem is listed with its tab and row.</p><p>Here: 192 rows added in one go: 5 rooms, 12 faculty, 3 divisions, 2 programmes, 8 subjects, 9 sections, 104 students, 49 elective choices.</p><div class="io"><span class="in">filled workbook</span></div></div><button class="shot" data-src="img/s3-import.png"><img src="img/s3-import.png" alt="Import page showing 192 rows added" loading="lazy"></button></li>
+<li><div><h3>Check rooms and exam layouts</h3><p>Each room's exam layout (rows front to back × seats per row) is the number of exam seats. Labs are never used as exam halls. Layouts can also be typed on the Rooms page.</p></div><button class="shot" data-src="img/s4-rooms.png"><img src="img/s4-rooms.png" alt="Rooms page with an Exam layout column: 6 × 5 = 30 and 8 × 6 = 48" loading="lazy"></button></li>
+<li><div><h3>Check the student list</h3><p>Names on stickers and attendance sheets come from here. Division ME-A has 30 students but only 24 are listed: the app keeps 6 blank seats for them and never invents names.</p></div><button class="shot" data-src="img/s5-students.png"><img src="img/s5-students.png" alt="Students page listing roll numbers, names and divisions" loading="lazy"></button></li>
+<li><div><h3>Create the exam plan</h3><p>Name, first and last day, daily sessions, seats used per room (only for rooms without a layout) and students per invigilator. One exam per subject is added automatically.</p><div class="io"><span class="in">dates</span><span class="in">sessions</span><span class="in">1 invigilator per 30</span></div></div><button class="shot" data-src="img/s6-plan.png"><img src="img/s6-plan.png" alt="Create exam plan form filled in" loading="lazy"></button></li>
+<li><div><h3>Generate the exam timetable</h3><p>Click <b>Generate exam timetable</b>. The scheduling engine places the 8 papers in 7 sessions so no student has two exams at once or two on one day, within the seats and invigilators available. Then rooms, invigilators and seats are assigned, and each result is checked again independently.</p><p>Result here: no student has two exams on one day; 441 named seats and 18 kept seats.</p><div class="io"><span class="out">exam timetable</span><span class="out">rooms</span><span class="out">invigilators</span><span class="out">seats</span></div></div><button class="shot" data-src="img/s7-generated.png"><img src="img/s7-generated.png" alt="Exam plan page after generation with the result message and checks" loading="lazy"></button></li>
+<li><div><h3>Review sessions, rooms and duties</h3><p>Each session lists its papers, how many students sit in each room and who invigilates. Any exam can be fixed to a date or kept off some sessions with <b>Dates</b>, then generated again.</p></div><button class="shot" data-src="img/s8-sessions.png"><img src="img/s8-sessions.png" alt="Sessions with rooms, seat counts and invigilators" loading="lazy"></button></li>
+<li><div><h3>Download the exam day pack</h3><p>The <b>Seats check</b> confirms every student of every exam has exactly one seat. <b>Download exam pack (.zip)</b> gives every file below. If students are added later, <b>Assign seats again</b> re-seats without rescheduling.</p><div class="io"><span class="out">exam-pack.zip</span></div></div><button class="shot" data-src="img/s9-pack.png"><img src="img/s9-pack.png" alt="Exam day pack section with Seats check and download button" loading="lazy"></button></li>
+</ol>
+</div></section>
+
+<section class="band checks" id="outputs"><div class="wrap">
+<h2>What comes out</h2>
+<p>The zip holds 23 files. These are real pages from this run; click one to see it full size.</p>
+<div class="outs" id="outs"></div>
+</div></section>
+
+<section class="band" id="excel"><div class="wrap">
+<h2>Excel files in the pack</h2>
+<p>Everything printed is also in Excel, for sorting, mail-merge or the college's own formats.</p>
+<div class="xl" id="xl"></div>
+</div></section>
+
+<section class="band checks" id="checks"><div class="wrap">
+<h2>Checks on every run</h2>
+<p>Each result is re-checked by separate code, not just trusted, and shown on the exam plan page and in the pack.</p>
+<ul>
+<li class="ok">✓ No student has two exams in the same session.</li>
+<li class="ok">✓ No student has two exams on one day. Exams on consecutive days are allowed and kept as few as the dates permit (258 cases this week).</li>
+<li class="ok">✓ Every student of every exam has exactly one seat, and no seat is given twice.</li>
+<li class="ok">✓ No invigilator is in two rooms at once; each of the 12 faculty has 2 or 3 duties.</li>
+<li>Same-paper neighbours: 100 pairs across the week. Most are in Engineering Mathematics III, where 110 students sit one paper in 156 seats, so not everyone can have a different paper next to them. Where a session has two papers, or one paper fits on alternate seats, no neighbours share a paper (see the chart at the top).</li>
+<li>6 students of ME-A aren't in the student list, so their 18 seats (6 students × 3 papers) are kept blank, with stickers and attendance rows to write in. Adding them and clicking <b>Assign seats again</b> fills those seats in.</li>
+</ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p>Fictional demo data: Demo Institute of Technology, its staff, students and roll numbers are invented. Run on 27 Dec 2026 with the app's exam module; screens and files are unedited apart from cropping and resizing.</p>
+</div></footer>
+
+<dialog id="zoom" aria-label="Full-size image"><button id="close" aria-label="Close">✕</button><img id="zimg" alt=""></dialog>
+
+<script>
+{
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const table = (t, cap) => `<table>${cap ? `<caption class="why" style="text-align:left;padding:8px 10px">${esc(cap)}</caption>` : ""}<thead><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${t.head.map((_, i) => `<td>${esc(r[i] ?? "")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const WHY = {
+  "Rooms": "Exam halls. exam_rows × exam_columns = the seats used in exams. LAB-1 has no layout: labs are never exam halls.",
+  "Faculty": "Everyone who can invigilate. Only code and name are needed.",
+  "Divisions & Batches": "Divisions with their head count. ME-A has 30 students but only 24 are listed below.",
+  "Programs & Years": "Optional: programme / year names printed on the seat stickers.",
+  "Courses": "Subjects: one exam each.",
+  "Sections": "Which divisions sit each subject. The two open electives have no divisions: their students come from Enrolments.",
+  "Students": "Roll no., name and division: names on stickers and attendance sheets.",
+  "Enrolments": "Which students take which elective.",
+};
+const OUTS = [
+  ["stickers-01.png", "Seat stickers", "One per seat, 24 to an A4 label sheet (70 × 37 mm), a new sheet per room and session, in seat order: roll no., name, paper, room and seat.", "seat-stickers.pdf · 29 pages"],
+  ["chartmix-20.png", "Seating chart per room", "The room as seen from the front, with seat numbers, roll numbers and papers in colour. Pin it at the door or give it to the invigilator.", "seating-charts.pdf · 21 pages"],
+  ["chart-01.png", "One paper on alternate seats", "When a session has a single paper and enough rooms, students sit on alternate seats so no neighbours share a paper.", "seating-charts.pdf"],
+  ["doormix-20.png", "Door notice", "For the classroom door: session, papers and roll-number ranges, so students find their room.", "door-notices.pdf · 21 pages"],
+  ["attendance-eh101-1.png", "Attendance sheet", "Per room and session, students in roll-number order with their seat, answer-book number and signature columns, present / absent totals per paper and the invigilators' signature lines.", "attendance/<date>_<time>.pdf + .xlsx · 7 sessions"],
+  ["dutychart-1.png", "Invigilation duty chart", "Every room and session with its invigilators: the exam cell's master sheet.", "invigilation/duty-chart.pdf"],
+  ["faculty-01.png", "Each teacher's duties", "One page per faculty member, to hand out: dates, times, rooms and papers.", "invigilation/duties-per-faculty.pdf · 12 pages"],
+  ["divtt-1.png", "Exam timetable per division", "Each division's papers with dates, times and the rooms its students sit in.", "timetables/divisions-and-batches.pdf · 3 pages"],
+];
+fetch("data.json").then((r) => r.json()).then((d) => {
+  // Hero: the real room, seat by seat.
+  const at = new Map(d.hero.map((s) => [`${s.row}-${s.col}`, s]));
+  let h = "";
+  for (let r = 1; r <= 8; r++) for (let c = 1; c <= 6; c++) {
+    const s = at.get(`${r}-${c}`);
+    const n = (r - 1) * 6 + c;
+    h += s ? `<div class="seat ${esc(s.paper)}" title="Seat ${n}: ${esc(s.roll)}, ${esc(s.paper)}"><i>${n}</i><small>${esc(s.roll.slice(0, -3))}</small><b>${esc(s.roll.slice(-3))}</b>${esc(s.paper)}</div>` : `<div class="seat"><i>${n}</i></div>`;
+  }
+  document.getElementById("hero").innerHTML = h;
+  // Inputs: one tab per sheet.
+  const names = Object.keys(d.input);
+  const tabs = document.getElementById("tabs");
+  const show = (k) => {
+    const t = d.input[k];
+    tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.k === k)));
+    document.getElementById("why").textContent = `${WHY[k] ?? ""} ${t.total} rows${t.total > t.rows.length ? `, first ${t.rows.length} shown` : ""}.`;
+    document.getElementById("panel").innerHTML = table(t);
+  };
+  tabs.innerHTML = names.map((k) => `<button role="tab" id="tab-${esc(k.replace(/\W+/g, "-"))}" data-k="${esc(k)}">${esc(k)}</button>`).join("");
+  tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.k); });
+  show(names[0]);
+  // Excel tables.
+  document.getElementById("xl").innerHTML = [
+    [d.seatrows, "seating-plan.xlsx → Seating plan: every seat of every session (first rows of 459)"],
+    [d.student, "seating-plan.xlsx → Students: each student's exams with room and seat (one student shown)"],
+    [d.rooms, "seating-plan.xlsx → Rooms: each room's papers, roll-number ranges, kept seats and invigilators"],
+    [d.division, "seating-plan.xlsx → By division"],
+    [d.grid, "invigilation.xlsx → Duty grid: faculty × session"],
+  ].map(([t, cap]) => `<div><h3 style="margin-bottom:8px">${esc(cap)}</h3><div class="scroll">${table(t)}</div></div>`).join("");
+}).catch(() => { document.getElementById("hero").textContent = "Couldn't load the demo data."; });
+document.getElementById("outs").innerHTML = OUTS.map(([f, t, s, file]) => `<figure><button class="shot" data-src="img/${f}"><img src="img/${f}" alt="${esc(t)}" loading="lazy"></button><figcaption><b>${esc(t)}</b><span>${esc(s)}</span><div class="file">${esc(file)}</div></figcaption></figure>`).join("");
+const dlg = document.getElementById("zoom");
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".shot");
+  if (!b) return;
+  const img = document.getElementById("zimg");
+  img.src = b.dataset.src;
+  img.alt = b.querySelector("img")?.alt ?? "";
+  dlg.showModal();
+});
+document.getElementById("close").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+}
+</script>
+</body>
+</html>
